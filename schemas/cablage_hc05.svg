@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e8e3e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a5fb4"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="620" fill="#ffffff"/>
+
+  <text x="450" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Câblage HC-05 ↔ Arduino Uno</text>
+
+  <!-- Arduino -->
+  <rect x="40" y="80" width="220" height="360" rx="10" fill="#e8f1fb" stroke="#1a5fb4" stroke-width="2"/>
+  <text x="150" y="112" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a5fb4">Arduino Uno</text>
+  <g font-size="15" fill="#222" text-anchor="end">
+    <text x="245" y="145">5V</text>
+    <text x="245" y="205">GND</text>
+    <text x="245" y="305">D10 (RX logiciel)</text>
+    <text x="245" y="385">D11 (TX logiciel)</text>
+  </g>
+  <g fill="#222">
+    <circle cx="260" cy="140" r="5"/>
+    <circle cx="260" cy="200" r="5"/>
+    <circle cx="260" cy="300" r="5"/>
+    <circle cx="260" cy="380" r="5"/>
+  </g>
+
+  <!-- HC-05 -->
+  <rect x="640" y="80" width="220" height="360" rx="10" fill="#eef7ee" stroke="#1e8e3e" stroke-width="2"/>
+  <text x="750" y="112" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e8e3e">HC-05</text>
+  <g font-size="15" fill="#222">
+    <text x="655" y="145">VCC</text>
+    <text x="655" y="205">GND</text>
+    <text x="655" y="305">TXD</text>
+    <text x="655" y="385">RXD (3,3 V max)</text>
+  </g>
+  <g fill="#222">
+    <circle cx="640" cy="140" r="5"/>
+    <circle cx="640" cy="200" r="5"/>
+    <circle cx="640" cy="300" r="5"/>
+    <circle cx="640" cy="380" r="5"/>
+  </g>
+
+  <!-- 5V -> VCC -->
+  <line x1="260" y1="140" x2="640" y2="140" stroke="#d62728" stroke-width="3"/>
+  <text x="450" y="132" text-anchor="middle" font-size="14" fill="#d62728">5V → VCC</text>
+
+  <!-- GND -> GND -->
+  <line x1="260" y1="200" x2="640" y2="200" stroke="#222" stroke-width="3"/>
+  <text x="450" y="192" text-anchor="middle" font-size="14" fill="#222">GND → GND</text>
+
+  <!-- TXD -> D10 -->
+  <line x1="640" y1="300" x2="266" y2="300" stroke="#1e8e3e" stroke-width="3" marker-end="url(#arrow-green)"/>
+  <text x="450" y="292" text-anchor="middle" font-size="14" fill="#1e8e3e">TXD (HC-05) → D10</text>
+
+  <!-- D11 -> R1 -> node -> RXD -->
+  <line x1="260" y1="380" x2="330" y2="380" stroke="#1a5fb4" stroke-width="3"/>
+  <rect x="330" y="368" width="90" height="24" rx="3" fill="#fff" stroke="#1a5fb4" stroke-width="2"/>
+  <text x="375" y="385" text-anchor="middle" font-size="13" fill="#1a5fb4">R1 1 kΩ</text>
+  <line x1="420" y1="380" x2="634" y2="380" stroke="#1a5fb4" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <text x="560" y="372" text-anchor="middle" font-size="14" fill="#1a5fb4">≈ 3,3 V → RXD</text>
+  <circle cx="500" cy="380" r="6" fill="#1a5fb4"/>
+
+  <!-- node -> R2 -> GND -->
+  <line x1="500" y1="380" x2="500" y2="420" stroke="#1a5fb4" stroke-width="3"/>
+  <rect x="488" y="420" width="24" height="70" rx="3" fill="#fff" stroke="#1a5fb4" stroke-width="2"/>
+  <text x="522" y="460" font-size="13" fill="#1a5fb4">R2 2 kΩ</text>
+  <line x1="500" y1="490" x2="500" y2="515" stroke="#222" stroke-width="3"/>
+  <!-- ground symbol -->
+  <line x1="480" y1="515" x2="520" y2="515" stroke="#222" stroke-width="3"/>
+  <line x1="487" y1="523" x2="513" y2="523" stroke="#222" stroke-width="3"/>
+  <line x1="494" y1="531" x2="506" y2="531" stroke="#222" stroke-width="3"/>
+  <text x="530" y="527" font-size="14" fill="#222">GND (même masse que l'Arduino)</text>
+
+  <!-- notes -->
+  <g font-size="14" fill="#444">
+    <text x="40" y="570">Pont diviseur : 5 V × 2 kΩ / (1 kΩ + 2 kΩ) ≈ 3,3 V sur RXD. Sans 2 kΩ : deux 1 kΩ en série.</text>
+    <text x="40" y="595">Ne pas utiliser D0/D1 (liaison USB). Appairage : nom HC-05, PIN 1234 ou 0000. Vitesse : 9600 baud.</text>
+  </g>
+</svg>
